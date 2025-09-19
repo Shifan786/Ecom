@@ -38,5 +38,28 @@ const deleteProduct = asyncHandler(async (req, res) => {
     }
 });
 
-export { getProducts, getProductById, deleteProduct };
+// @desc    Create a product
+// @route   POST /api/products
+// @access  Private/Seller
+const createProduct = asyncHandler(async (req, res) => {
+    const { name, price, description, image, brand, category, countInStock } = req.body;
+
+    const product = new Product({
+        name,
+        price,
+        user: req.user._id, // From protect middleware
+        image,
+        brand,
+        category,
+        countInStock,
+        description,
+        numReviews: 0,
+    });
+
+    const createdProduct = await product.save();
+    res.status(201).json(createdProduct);
+});
+
+
+export { getProducts, getProductById, deleteProduct, createProduct };
 
